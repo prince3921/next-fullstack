@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: fullstack
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE= root
+    volumes:
+      - mongo-data:/data/db
+
+  # authapp:
+  #   build: .
+  #   container_name: next-app
+  #   environment:
+  #     MONGO_URI: "mongodb://localhost:27017/authmongo"
+  #     TOKEN_SECRET: "hello"
+  #     DOMAIN: http://localhost:3000
+  #     MAIL_TRAP_SECRET: "5754dabccf5a2af9e452b48bfdc1c8fc"
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - mongo
+
+  
+
+volumes:
+  mongo-data:
